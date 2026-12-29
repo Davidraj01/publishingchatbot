@@ -40,6 +40,7 @@
     threadCount: $('threadCount'),
     newChatBtn: $('newChatBtn'),
     themeBtn: $('themeBtn'),
+    exportBtn: $('exportBtn'),
     drawer: $('threadDrawer'),
     backdrop: $('drawerBackdrop'),
     drawerBody: $('drawerBody'),
@@ -243,7 +244,11 @@
       + '<div class="bubble">' + linkify(r.text || '') + cta + covers + '</div>'
       + (r.thread ? renderThread(r.thread) : '')
       + '<div class="msg-foot"><span class="msg-time">' + esc(ts) + '</span>'
-      + '<button class="msg-copy" type="button" data-copy="' + esc(r.text || '') + '" aria-label="Copy message">' + icon('i-copy') + '</button></div>'
+      + '<span class="msg-actions">'
+      + '<button class="msg-copy" type="button" data-copy="' + esc(r.text || '') + '" aria-label="Copy message">' + icon('i-copy') + '</button>'
+      + '<button class="msg-fb" type="button" data-fb="up" data-ts="' + (m.ts || '') + '" aria-label="Helpful" aria-pressed="' + (m.feedback === 'up' ? 'true' : 'false') + '">' + icon('i-thumb-up') + '</button>'
+      + '<button class="msg-fb" type="button" data-fb="down" data-ts="' + (m.ts || '') + '" aria-label="Not helpful" aria-pressed="' + (m.feedback === 'down' ? 'true' : 'false') + '">' + icon('i-thumb-down') + '</button>'
+      + '</span></div>'
       + '</div></article>';
   }
 
@@ -412,6 +417,24 @@
   function toggleTheme() {
     const isDark = document.documentElement.classList.contains('theme-dark');
     applyTheme(isDark ? 'light' : 'dark');
+  }
+  function exportChat() {
+    const lines = state.messages.map(function (m) {
+      const who = m.role === 'user' ? 'You' : 'Kavira';
+      const text = m.role === 'user' ? (m.text || '') : (m.response && m.response.text ? m.response.text : '');
+      const time = m.ts ? new Date(m.ts).toLocaleString() : '';
+      return '[' + time + '] ' + who + ': ' + text;
+    });
+    const blob = new Blob([lines.join('\n\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'kavira-conversation.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Conversation exported.');
   }
 
   function openDrawer() {
@@ -637,6 +660,17 @@
         }).catch(function () {});
       }
     }
+    const fbBtn = e.target.closest('[data-fb]');
+    if (fbBtn) {
+      const ts = fbBtn.getAttribute('data-ts');
+      const kind = fbBtn.getAttribute('data-fb');
+      const m = state.messages.filter(function (x) { return String(x.ts) === String(ts); })[0];
+      if (m) {
+        m.feedback = (m.feedback === kind) ? null : kind;
+        save();
+        renderMessages(false);
+      }
+    }
   });
 
   els.launcher.addEventListener('click', function () {
@@ -647,6 +681,7 @@
   els.threadBtn.addEventListener('click', openDrawer);
   els.newChatBtn.addEventListener('click', startNewChat);
   els.themeBtn.addEventListener('click', toggleTheme);
+  els.exportBtn.addEventListener('click', exportChat);
   els.closeDrawerBtn.addEventListener('click', closeDrawer);
   els.backdrop.addEventListener('click', closeDrawer);
 

@@ -338,6 +338,24 @@ h1, h2, h3, h4, p, dl, dd, ol { margin-top: 0; }
 .msg:hover .msg-copy, .msg-copy:focus-visible { opacity: 1; }
 .msg-copy:hover { background: #f3eee5; color: #1a1612; }
 .msg-copy.is-copied { color: #0d9488; opacity: 1; }
+.msg-actions { display: inline-flex; align-items: center; gap: 2px; }
+.msg-fb {
+  display: inline-grid;
+  place-items: center;
+  width: 24px; height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #8a7f72;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .15s ease, background .15s ease, color .15s ease;
+}
+.msg:hover .msg-fb, .msg-fb:focus-visible, .msg-fb[aria-pressed="true"] { opacity: 1; }
+.msg-fb:hover { background: #f3eee5; color: #1a1612; }
+.msg-fb[aria-pressed="true"] { color: #0d9488; }
+.msg-fb .icon { width: 13px; height: 13px; stroke-width: 1.8; }
 .msg-copy .icon { width: 13px; height: 13px; stroke-width: 1.8; }
 .cta-link {
   display: inline-flex;
@@ -1218,3 +1236,6 @@ body.theme-dark { background: linear-gradient(160deg, #0b0f14 0%, #141a22 100%);
 .theme-dark .msg-time { color: #8a7f72; }
 .theme-dark .msg-copy { color: #8a7f72; }
 .theme-dark .msg-copy:hover { background: #2a3140; color: #e8e2d6; }
+.theme-dark .msg-fb { color: #8a7f72; }
+.theme-dark .msg-fb:hover { background: #2a3140; color: #e8e2d6; }
+.theme-dark .msg-fb[aria-pressed="true"] { color: #2dd4bf; }

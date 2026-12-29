@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Serif+Tamil:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=11">
-  <link rel="stylesheet" href="widget.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="widget.css?v=9">
 </head>
 <body>
   <!-- Icon sprite -->
@@ -68,6 +68,15 @@
       <symbol id="i-check-2" viewBox="0 0 24 24">
         <path d="M5 12.5l4.5 4.5L19 7.5"/>
       </symbol>
+      <symbol id="i-thumb-up" viewBox="0 0 24 24">
+        <path d="M7 11v9M7 11l4-7a2 2 0 0 1 2 2v3h5.5a1.5 1.5 0 0 1 1.4 2l-1.5 6a1.5 1.5 0 0 1-1.4 1H7"/>
+      </symbol>
+      <symbol id="i-thumb-down" viewBox="0 0 24 24">
+        <path d="M17 13V4M17 13l-4 7a2 2 0 0 0-2-2v-3H5.5a1.5 1.5 0 0 1-1.4-2l1.5-6a1.5 1.5 0 0 1 1.4-1H17"/>
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 4v12M6 10l6 6 6-6M5 20h14"/>
+      </symbol>
     </defs>
   </svg>
 
@@ -98,6 +107,9 @@
           </button>
           <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
             <svg class="icon"><use href="#i-moon"></use></svg>
+          </button>
+          <button class="icon-btn" id="exportBtn" type="button" aria-label="Export conversation" title="Export chat">
+            <svg class="icon"><use href="#i-download"></use></svg>
           </button>
           <button class="icon-btn" id="newChatBtn" type="button" aria-label="Start a new conversation" title="New conversation">
             <svg class="icon"><use href="#i-refresh"></use></svg>
@@ -161,6 +173,6 @@
 
   <script src="data.js?v=2"></script>
   <script src="engine.js?v=2"></script>
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

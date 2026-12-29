@@ -767,8 +767,10 @@
     /* -------------------------------------------------------- answer types */
 
     function welcome() {
+      const h = new Date().getHours();
+      const greet = h < 12 ? 'Good morning' : (h < 17 ? 'Good afternoon' : 'Good evening');
       return {
-        text: "Hello, reader. I'm Kavira, the Story Keeper. Tell me how you feel, what you want to learn, or who you are reading for. I will pull a small reading thread from the shelves of Davidraj International Publications.",
+        text: greet + ", reader. I'm Kavira, the Story Keeper. Tell me how you feel, what you want to learn, or who you are reading for. I will pull a small reading thread from the shelves of Davidraj International Publications.",
         chips: STARTER_CHIPS.slice()
       };
     }
