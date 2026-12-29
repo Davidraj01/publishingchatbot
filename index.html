@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081221">
+  <meta name="description" content="Click Kavira's icon and chat with the Story Keeper of Davidraj International Publications.">
+  <title>Kavira, the Story Keeper · Davidraj International Publications</title>
+  <link rel="icon" href="assets/kavira-veyl.jpg" type="image/jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Serif+Tamil:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="widget.css?v=5">
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <symbol id="i-butterfly" viewBox="0 0 24 24">
+        <path d="M12 7.2c-1.4-3-4.9-4.1-7-2.6S4.3 10 8.1 12c-3 .9-4.8 3.7-3.9 5.7.9 2 4.7 1.5 7.8-2.9 3.1 4.4 6.9 4.9 7.8 2.9.9-2-1-4.8-3.9-5.7 3.8-2 5.2-5.9 3.1-7.4s-5.6-.4-7 2.6Z"/>
+        <path d="M12 7.2v10.4M12 7.2c-.5-1.6-1.7-2.6-3-3.2M12 7.2c.5-1.6 1.7-2.6 3-3.2"/>
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M12 6.5C9.8 4.9 6.5 4.5 3 5.5v12c3.5-1 6.8-.6 9 1 2.2-1.6 5.5-2 9-1v-12c-3.5-1-6.8-.6-9 1Zm0 0v12"/>
+      </symbol>
+      <symbol id="i-up-right" viewBox="0 0 24 24">
+        <path d="M7 17 17 7M8 7h9v9"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6"/>
+      </symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24">
+        <path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-3.5L6 21V4.5Z"/>
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24">
+        <path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M5 12.5l4.5 4.5L19 7.5"/>
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"/>
+      </symbol>
+      <symbol id="i-send" viewBox="0 0 24 24">
+        <path d="M12 19V5M6 11l6-6 6 6"/>
+      </symbol>
+      <symbol id="i-down" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24">
+        <path d="M12 3.5c.7 4.6 3 6.9 7.5 7.5-4.5.6-6.8 2.9-7.5 7.5-.7-4.6-3-6.9-7.5-7.5 4.5-.6 6.8-2.9 7.5-7.5Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Floating chat: only the icon shows until the reader clicks it -->
+  <div class="kavira-widget" id="kaviraWidget">
+    <button class="kavira-launcher" id="kaviraLauncher" type="button" aria-label="Open chat with Kavira, the Story Keeper" aria-expanded="false" aria-controls="kaviraPanel">
+      <img src="assets/kavira-veyl.jpg" alt="" width="160" height="160">
+      <span class="launcher-dot" aria-hidden="true"></span>
+    </button>
+
+    <section class="chat-shell" id="kaviraPanel" aria-label="Chat with Kavira, the Story Keeper" hidden>
+      <header class="chat-top">
+        <div class="chat-id">
+          <span class="avatar-ring">
+            <img src="assets/kavira-veyl.jpg" width="96" height="96" alt="">
+            <span class="status-dot" aria-hidden="true"></span>
+          </span>
+          <div class="chat-id-text">
+            <h2>Kavira <span class="keeper-tag">Story Keeper</span></h2>
+            <p><span class="pulse" aria-hidden="true"></span> Online now</p>
+          </div>
+        </div>
+        <div class="chat-tools">
+          <button class="tool-btn" id="threadBtn" type="button" aria-haspopup="dialog" aria-controls="threadDrawer" title="Open my reading thread">
+            <svg class="icon"><use href="#i-bookmark"></use></svg>
+            <span class="tool-label">My thread</span>
+            <span class="count" id="threadCount" aria-label="0 pinned books">0</span>
+          </button>
+          <button class="icon-btn" id="newChatBtn" type="button" aria-label="Start a new conversation" title="New conversation">
+            <svg class="icon"><use href="#i-refresh"></use></svg>
+          </button>
+          <button class="icon-btn close-chat-btn" id="closeChatBtn" type="button" aria-label="Close chat" title="Close chat">
+            <svg class="icon"><use href="#i-close"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation with Kavira" tabindex="0">
+        <noscript>
+          <p class="noscript-note">Kavira needs JavaScript to run. You can still browse all 31 books at <a href="https://www.davidrajpublications.com/">davidrajpublications.com</a>.</p>
+        </noscript>
+      </div>
+
+      <button class="scroll-to-bottom" id="scrollToBottomBtn" type="button" aria-label="Scroll to latest message" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-down"></use></svg>
+      </button>
+
+      <div class="composer-zone">
+        <div class="chips" id="chips" role="group" aria-label="Suggested questions"></div>
+        <form class="composer" id="chatForm" autocomplete="off" novalidate>
+          <label class="sr-only" for="chatInput">Ask Kavira</label>
+          <textarea id="chatInput" name="message" rows="1" maxlength="500" placeholder="Ask Kavira for a book, a thread, or help…" enterkeyhint="send" spellcheck="true"></textarea>
+          <button class="send-btn" id="sendBtn" type="submit" aria-label="Send message" title="Send">
+            <svg class="icon"><use href="#i-send"></use></svg>
+          </button>
+        </form>
+        <p class="composer-note">
+          <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+          <span>Chats and pinned books stay in this browser.</span>
+          <span class="note-sep" aria-hidden="true">·</span>
+          <a href="tel:+919994401291">Need a person? +91 9994401291</a>
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- My thread drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="thread-drawer" id="threadDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <header class="drawer-head">
+      <div>
+        <p class="eyebrow eyebrow-ink"><span class="eyebrow-line" aria-hidden="true"></span> Your reading thread</p>
+        <h2 id="drawerTitle">Pinned books</h2>
+      </div>
+      <button class="icon-btn drawer-close" id="closeDrawerBtn" type="button" aria-label="Close my thread">
+        <svg class="icon"><use href="#i-close"></use></svg>
+      </button>
+    </header>
+    <p class="drawer-sub">Kavira ties these together in the order you saved them. They stay in this browser only.</p>
+    <div class="drawer-body" id="drawerBody"></div>
+    <footer class="drawer-foot" id="drawerFoot" hidden>
+      <button class="btn-ghost" id="clearThreadBtn" type="button">Clear thread</button>
+      <a class="btn-dark" href="https://www.davidrajpublications.com/#books" target="_blank" rel="noopener">Open bookshop <svg class="icon" aria-hidden="true"><use href="#i-up-right"></use></svg></a>
+    </footer>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js?v=2"></script>
+  <script src="engine.js?v=2"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
