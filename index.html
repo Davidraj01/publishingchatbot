@@ -100,11 +100,6 @@
           </div>
         </div>
         <div class="chat-tools">
-          <button class="tool-btn" id="threadBtn" type="button" aria-haspopup="dialog" aria-controls="threadDrawer" title="Open my reading thread">
-            <svg class="icon"><use href="#i-bookmark"></use></svg>
-            <span class="tool-label">My thread</span>
-            <span class="count" id="threadCount" aria-label="0 pinned books">0</span>
-          </button>
           <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
             <svg class="icon"><use href="#i-moon"></use></svg>
           </button>
@@ -141,7 +136,7 @@
         </form>
         <p class="composer-note">
           <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
-          <span>Chats and pinned books stay in this browser.</span>
+          <span>Chats stay in this browser.</span>
           <span class="note-sep" aria-hidden="true">·</span>
           <a href="tel:+919994401291">Need a person? +91 9994401291</a>
         </p>
@@ -149,30 +144,11 @@
     </section>
   </div>
 
-  <!-- My thread drawer -->
-  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
-  <aside class="thread-drawer" id="threadDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
-    <header class="drawer-head">
-      <div>
-        <p class="eyebrow eyebrow-ink"><span class="eyebrow-line" aria-hidden="true"></span> Your reading thread</p>
-        <h2 id="drawerTitle">Pinned books</h2>
-      </div>
-      <button class="icon-btn drawer-close" id="closeDrawerBtn" type="button" aria-label="Close my thread">
-        <svg class="icon"><use href="#i-close"></use></svg>
-      </button>
-    </header>
-    <p class="drawer-sub">Kavira ties these together in the order you saved them. They stay in this browser only.</p>
-    <div class="drawer-body" id="drawerBody"></div>
-    <footer class="drawer-foot" id="drawerFoot" hidden>
-      <button class="btn-ghost" id="clearThreadBtn" type="button">Clear thread</button>
-      <a class="btn-dark" href="https://www.davidrajpublications.com/#books" target="_blank" rel="noopener">Open bookshop <svg class="icon" aria-hidden="true"><use href="#i-up-right"></use></svg></a>
-    </footer>
-  </aside>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js?v=2"></script>
   <script src="engine.js?v=2"></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

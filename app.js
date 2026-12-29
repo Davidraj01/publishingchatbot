@@ -36,17 +36,9 @@
     form: $('chatForm'),
     input: $('chatInput'),
     sendBtn: $('sendBtn'),
-    threadBtn: $('threadBtn'),
-    threadCount: $('threadCount'),
     newChatBtn: $('newChatBtn'),
     themeBtn: $('themeBtn'),
     exportBtn: $('exportBtn'),
-    drawer: $('threadDrawer'),
-    backdrop: $('drawerBackdrop'),
-    drawerBody: $('drawerBody'),
-    drawerFoot: $('drawerFoot'),
-    closeDrawerBtn: $('closeDrawerBtn'),
-    clearThreadBtn: $('clearThreadBtn'),
     toast: $('toast'),
     widget: $('kaviraWidget'),
     launcher: $('kaviraLauncher'),
@@ -59,15 +51,10 @@
 
   const state = {
     messages: [],
-    saved: [],
     chips: [],
     isTyping: false,
     panelOpen: false,
-    drawerOpen: false,
-    lastAiFailToast: 0,
-    drawerReturnFocus: null,
-    clearArmed: false,
-    clearTimer: null
+    lastAiFailToast: 0
   };
   let toastTimer = null;
 
@@ -124,7 +111,6 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         v: 1,
         messages: state.messages.slice(-40),
-        saved: state.saved,
         chips: state.chips,
         engineState: engine.exportState()
       }));
@@ -141,7 +127,6 @@
       });
       if (!valid.length) return false;
       state.messages = valid.slice(-40);
-      state.saved = Array.isArray(raw.saved) ? raw.saved.filter(function (s) { return !!bySlug[s]; }) : [];
       const lastBot = state.messages.slice().reverse().filter(function (m) { return m.role === 'bot'; })[0];
       state.chips = Array.isArray(raw.chips) && raw.chips.length ? raw.chips : (lastBot && lastBot.response.chips) || [];
       if (raw.engineState) engine.importState(raw.engineState);
@@ -159,16 +144,6 @@
   }
 
   /* ------------------------------------------------------------ rendering */
-
-  function pinButton(book) {
-    const pressed = state.saved.indexOf(book.slug) !== -1;
-    const label = pressed ? 'Pinned to my thread' : 'Pin to my thread';
-    const aria = pressed
-      ? 'Remove ' + book.title + ' from my thread'
-      : 'Pin ' + book.title + ' to my thread';
-    return '<button class="pin-btn" type="button" data-pin="' + esc(book.slug) + '" aria-pressed="' + pressed + '" aria-label="' + esc(aria) + '">'
-      + icon('i-bookmark') + '<span>' + label + '</span></button>';
-  }
 
   function renderThread(thread) {
     if (!thread || !Array.isArray(thread.steps) || !thread.steps.length) return '';
@@ -193,7 +168,7 @@
         + '<h4' + titleAttrs + '><a href="' + esc(b.bookUrl) + '" target="_blank" rel="noopener">' + esc(b.title) + '</a></h4>'
         + '<p class="stop-note">' + esc(s.note) + '</p>'
         + '<p class="stop-meta">' + metaBits.join('') + '</p>'
-        + '<div class="stop-actions">' + pinButton(b)
+        + '<div class="stop-actions">'
         + '<a class="text-link" href="' + esc(b.bookUrl) + '" target="_blank" rel="noopener">View book ' + icon('i-up-right') + '</a>'
         + '</div></div></div></div></li>';
     }).join('');
@@ -298,89 +273,6 @@
     els.chips.scrollLeft = 0;
   }
 
-  function syncPinButtons() {
-    const buttons = els.messages.querySelectorAll('[data-pin]');
-    Array.prototype.forEach.call(buttons, function (btn) {
-      const slug = btn.getAttribute('data-pin');
-      const b = bySlug[slug];
-      if (!b) return;
-      const pressed = state.saved.indexOf(slug) !== -1;
-      btn.setAttribute('aria-pressed', String(pressed));
-      btn.setAttribute('aria-label', pressed ? 'Remove ' + b.title + ' from my thread' : 'Pin ' + b.title + ' to my thread');
-      const label = btn.querySelector('span');
-      if (label) label.textContent = pressed ? 'Pinned to my thread' : 'Pin to my thread';
-    });
-  }
-
-  function updateCount(bump) {
-    const count = state.saved.length;
-    els.threadCount.textContent = String(count);
-    els.threadCount.setAttribute('aria-label', count + ' pinned ' + (count === 1 ? 'book' : 'books'));
-    els.threadCount.classList.toggle('has-items', count > 0);
-    if (bump) {
-      els.threadCount.classList.remove('bump');
-      void els.threadCount.offsetWidth;
-      els.threadCount.classList.add('bump');
-    }
-  }
-
-  /* --------------------------------------------------------------- drawer */
-
-  function emptyThreadMarkup() {
-    return '<div class="empty-thread">'
-      + '<div class="empty-art" aria-hidden="true">'
-      + '<svg class="empty-line" viewBox="0 0 140 150"><path d="M70 20 C26 42 114 58 68 82 C34 102 96 114 70 134"/><circle cx="70" cy="20" r="4"/><circle cx="68" cy="82" r="4"/><circle cx="70" cy="134" r="4"/></svg>'
-      + icon('i-butterfly')
-      + '</div>'
-      + '<h3>Your thread is empty</h3>'
-      + '<p>No books pinned yet. Open a reading thread and tap <strong>Pin to my thread</strong>. Kavira will keep your books here, in order.</p>'
-      + '<button class="btn-dark" type="button" data-action="ask">Ask Kavira for a thread ' + icon('i-arrow') + '</button>'
-      + '</div>';
-  }
-
-  function renderDrawer() {
-    const count = state.saved.length;
-    updateCount(false);
-
-    if (!count) {
-      els.drawerBody.innerHTML = emptyThreadMarkup();
-      els.drawerFoot.hidden = true;
-      resetClearConfirm();
-      return;
-    }
-
-    const items = state.saved.map(function (slug, i) {
-      const b = bySlug[slug];
-      if (!b) return '';
-      const meta = [langLabel(b)];
-      if (b.ebookPages) meta.push(b.ebookPages.toLocaleString('en-IN') + ' pages');
-      const p = priceText(b);
-      if (p) meta.push(p);
-      return '<li class="saved-item">'
-        + '<div class="saved-rail" aria-hidden="true"><span class="saved-node">' + (i + 1) + '</span><span class="saved-line"></span></div>'
-        + '<a class="saved-cover" href="' + esc(b.bookUrl) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">'
-        + '<img src="' + esc(b.localCover) + '" alt="" loading="lazy" decoding="async" width="58" height="87"></a>'
-        + '<div class="saved-info">'
-        + '<h4 class="saved-title' + (b.language === 'ta' ? ' lang-ta' : '') + '"><a href="' + esc(b.bookUrl) + '" target="_blank" rel="noopener">' + esc(b.title) + '</a></h4>'
-        + '<p class="saved-meta">' + esc(meta.join(' · ')) + '</p>'
-        + '<a class="saved-view" href="' + esc(b.bookUrl) + '" target="_blank" rel="noopener">View book ' + icon('i-up-right') + '</a>'
-        + '</div>'
-        + '<button class="remove-btn" type="button" data-unpin="' + esc(slug) + '" aria-label="Remove ' + esc(b.title) + ' from my thread" title="Remove from my thread">' + icon('i-close') + '</button>'
-        + '</li>';
-    }).join('');
-
-    els.drawerBody.innerHTML = '<ol class="saved-list">' + items + '</ol>';
-    els.drawerFoot.hidden = false;
-    resetClearConfirm();
-  }
-
-  function resetClearConfirm() {
-    window.clearTimeout(state.clearTimer);
-    state.clearArmed = false;
-    els.clearThreadBtn.classList.remove('is-confirming');
-    els.clearThreadBtn.textContent = 'Clear thread';
-  }
-
   /* The chat stays closed until the reader clicks Kavira's floating icon. */
   function openChat() {
     if (state.panelOpen) return;
@@ -435,51 +327,6 @@
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
     showToast('Conversation exported.');
-  }
-
-  function openDrawer() {
-    if (state.drawerOpen) return;
-    state.drawerReturnFocus = document.activeElement;
-    state.drawerOpen = true;
-    renderDrawer();
-    els.drawer.hidden = false;
-    els.backdrop.hidden = false;
-    pageEls.forEach(function (el) { if (el) el.inert = true; });
-    document.body.classList.add('drawer-open');
-    els.closeDrawerBtn.focus({ preventScroll: true });
-  }
-
-  function closeDrawer() {
-    if (!state.drawerOpen) return;
-    state.drawerOpen = false;
-    els.drawer.hidden = true;
-    els.backdrop.hidden = true;
-    pageEls.forEach(function (el) { if (el) el.inert = false; });
-    document.body.classList.remove('drawer-open');
-    resetClearConfirm();
-    const back = state.drawerReturnFocus && document.contains(state.drawerReturnFocus) ? state.drawerReturnFocus : els.threadBtn;
-    if (back && typeof back.focus === 'function') back.focus({ preventScroll: true });
-  }
-
-  function togglePin(slug) {
-    const b = bySlug[slug];
-    if (!b) return;
-    const at = state.saved.indexOf(slug);
-    let added;
-    if (at !== -1) {
-      state.saved.splice(at, 1);
-      added = false;
-    } else {
-      state.saved.push(slug);
-      added = true;
-    }
-    save();
-    syncPinButtons();
-    renderDrawer();
-    updateCount(true);
-    showToast(added
-      ? 'Pinned “' + truncate(b.title, 34) + '” to your thread.'
-      : 'Removed “' + truncate(b.title, 34) + '” from your thread.');
   }
 
   /* ----------------------------------------------------------------- chat */
@@ -612,16 +459,6 @@
     els.input.focus({ preventScroll: true });
   }
 
-  function clearSaved() {
-    if (!state.saved.length) return;
-    state.saved = [];
-    save();
-    syncPinButtons();
-    renderDrawer();
-    updateCount(true);
-    showToast('Your pinned thread is clear.');
-  }
-
   /* --------------------------------------------------------------- events */
 
   els.form.addEventListener('submit', function (e) {
@@ -648,8 +485,6 @@
   });
 
   els.messages.addEventListener('click', function (e) {
-    const btn = e.target.closest('[data-pin]');
-    if (btn) { togglePin(btn.getAttribute('data-pin')); return; }
     const copyBtn = e.target.closest('[data-copy]');
     if (copyBtn) {
       const text = copyBtn.getAttribute('data-copy') || '';
@@ -678,42 +513,11 @@
   });
 
   els.closeChatBtn.addEventListener('click', closeChat);
-  els.threadBtn.addEventListener('click', openDrawer);
   els.newChatBtn.addEventListener('click', startNewChat);
   els.themeBtn.addEventListener('click', toggleTheme);
   els.exportBtn.addEventListener('click', exportChat);
-  els.closeDrawerBtn.addEventListener('click', closeDrawer);
-  els.backdrop.addEventListener('click', closeDrawer);
-
-  els.drawerBody.addEventListener('click', function (e) {
-    const remove = e.target.closest('[data-unpin]');
-    if (remove) {
-      togglePin(remove.getAttribute('data-unpin'));
-      return;
-    }
-    const ask = e.target.closest('[data-action="ask"]');
-    if (ask) {
-      closeDrawer();
-      openChat();
-      els.input.focus({ preventScroll: true });
-    }
-  });
-
-  els.clearThreadBtn.addEventListener('click', function () {
-    if (!state.clearArmed) {
-      state.clearArmed = true;
-      els.clearThreadBtn.textContent = 'Tap again to clear';
-      els.clearThreadBtn.classList.add('is-confirming');
-      window.clearTimeout(state.clearTimer);
-      state.clearTimer = window.setTimeout(resetClearConfirm, 3200);
-      return;
-    }
-    clearSaved();
-  });
-
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      if (state.drawerOpen) { closeDrawer(); return; }
       if (state.panelOpen) closeChat();
       return;
     }
@@ -741,7 +545,6 @@
     }
     renderMessages(true);
     renderChips();
-    renderDrawer();
     updateSendState();
     autoGrow();
     window.addEventListener('online', function () { showToast('Back online.'); });
