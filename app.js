@@ -39,6 +39,7 @@
     threadBtn: $('threadBtn'),
     threadCount: $('threadCount'),
     newChatBtn: $('newChatBtn'),
+    themeBtn: $('themeBtn'),
     drawer: $('threadDrawer'),
     backdrop: $('drawerBackdrop'),
     drawerBody: $('drawerBody'),
@@ -109,6 +110,12 @@
 
   function icon(id) {
     return '<svg class="icon" aria-hidden="true"><use href="#' + id + '"></use></svg>';
+  }
+  function formatTime(ts) {
+    try {
+      const d = new Date(ts);
+      return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return ''; }
   }
 
   function save() {
@@ -228,12 +235,15 @@
         + '<img src="' + esc(singleBook.localCover) + '" alt="' + esc(singleBook.title) + '" width="62" height="93" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">'
         + '</a></div>';
     }
+    const ts = m.ts ? formatTime(m.ts) : '';
     return '<article class="msg msg-bot">'
       + '<img class="msg-avatar" src="assets/kavira-veyl.jpg" alt="" width="64" height="64">'
       + '<div class="msg-main">'
       + '<p class="msg-meta">Kavira <span>Story Keeper</span></p>'
       + '<div class="bubble">' + linkify(r.text || '') + cta + covers + '</div>'
       + (r.thread ? renderThread(r.thread) : '')
+      + '<div class="msg-foot"><span class="msg-time">' + esc(ts) + '</span>'
+      + '<button class="msg-copy" type="button" data-copy="' + esc(r.text || '') + '" aria-label="Copy message">' + icon('i-copy') + '</button></div>'
       + '</div></article>';
   }
 
@@ -390,6 +400,20 @@
     els.launcher.focus({ preventScroll: true });
   }
 
+  function applyTheme(theme) {
+    const isDark = theme === 'dark';
+    document.documentElement.classList.toggle('theme-dark', isDark);
+    document.body.classList.toggle('theme-dark', isDark);
+    try { localStorage.setItem('kavira-theme', theme); } catch (e) {}
+    const use = isDark ? '#i-sun' : '#i-moon';
+    els.themeBtn.querySelector('use').setAttribute('href', use);
+    els.themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  function toggleTheme() {
+    const isDark = document.documentElement.classList.contains('theme-dark');
+    applyTheme(isDark ? 'light' : 'dark');
+  }
+
   function openDrawer() {
     if (state.drawerOpen) return;
     state.drawerReturnFocus = document.activeElement;
@@ -466,7 +490,7 @@
   }
 
   function pushBot(res) {
-    state.messages.push({ role: 'bot', response: res });
+    state.messages.push({ role: 'bot', response: res, ts: Date.now() });
     state.chips = Array.isArray(res.chips) ? res.chips : [];
     save();
   }
@@ -479,7 +503,7 @@
       return;
     }
 
-    state.messages.push({ role: 'user', text: clean });
+    state.messages.push({ role: 'user', text: clean, ts: Date.now() });
     state.chips = [];
     els.input.value = '';
     autoGrow();
@@ -602,8 +626,17 @@
 
   els.messages.addEventListener('click', function (e) {
     const btn = e.target.closest('[data-pin]');
-    if (!btn) return;
-    togglePin(btn.getAttribute('data-pin'));
+    if (btn) { togglePin(btn.getAttribute('data-pin')); return; }
+    const copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      const text = copyBtn.getAttribute('data-copy') || '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          copyBtn.classList.add('is-copied');
+          setTimeout(function () { copyBtn.classList.remove('is-copied'); }, 1500);
+        }).catch(function () {});
+      }
+    }
   });
 
   els.launcher.addEventListener('click', function () {
@@ -613,6 +646,7 @@
   els.closeChatBtn.addEventListener('click', closeChat);
   els.threadBtn.addEventListener('click', openDrawer);
   els.newChatBtn.addEventListener('click', startNewChat);
+  els.themeBtn.addEventListener('click', toggleTheme);
   els.closeDrawerBtn.addEventListener('click', closeDrawer);
   els.backdrop.addEventListener('click', closeDrawer);
 
@@ -660,10 +694,13 @@
   /* ----------------------------------------------------------------- init */
 
   function init() {
+    let theme = 'light';
+    try { theme = localStorage.getItem('kavira-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+    applyTheme(theme);
     const restored = load();
     if (!restored) {
       const res = engine.welcome();
-      state.messages = [{ role: 'bot', response: res }];
+      state.messages = [{ role: 'bot', response: res, ts: Date.now() }];
       state.chips = res.chips.slice();
       save();
     }
@@ -672,6 +709,8 @@
     renderDrawer();
     updateSendState();
     autoGrow();
+    window.addEventListener('online', function () { showToast('Back online.'); });
+    window.addEventListener('offline', function () { showToast('You are offline. Messages may not send.'); });
   }
 
   init();
