@@ -65,7 +65,11 @@ function serveStatic(req, res) {
   fs.readFile(filePath, function (err, data) {
     if (err) { send(res, 404, 'Not found'); return; }
     const ext = path.extname(filePath).toLowerCase();
-    send(res, 200, data, MIME[ext] || 'application/octet-stream');
+    const headers = { 'Content-Type': MIME[ext] || 'application/octet-stream' };
+    if (ext === '.html') headers['Cache-Control'] = 'no-cache';
+    else headers['Cache-Control'] = 'public, max-age=3600';
+    res.writeHead(200, headers);
+    res.end(data);
   });
 }
 
@@ -101,6 +105,8 @@ async function handleChat(req, res) {
   const messages = Array.isArray(payload.messages) ? payload.messages : [];
   const model = process.env.GROQ_MODEL || 'openai/gpt-oss-20b';
 
+  const controller = new AbortController();
+  const timer = setTimeout(function () { controller.abort(); }, 20000);
   try {
     const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
@@ -113,7 +119,8 @@ async function handleChat(req, res) {
         messages: messages,
         temperature: 0.4,
         max_tokens: 400
-      })
+      }),
+      signal: controller.signal
     });
     const data = await groqRes.json();
     if (!groqRes.ok) {
@@ -123,11 +130,20 @@ async function handleChat(req, res) {
     const reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
     send(res, 200, JSON.stringify({ reply: reply }), 'application/json; charset=utf-8');
   } catch (e) {
-    send(res, 502, JSON.stringify({ error: 'network error' }), 'application/json; charset=utf-8');
+    if (e && e.name === 'AbortError') {
+      send(res, 504, JSON.stringify({ error: 'request timed out' }), 'application/json; charset=utf-8');
+    } else {
+      send(res, 502, JSON.stringify({ error: 'network error' }), 'application/json; charset=utf-8');
+    }
+  } finally {
+    clearTimeout(timer);
   }
 }
 
 const server = http.createServer(function (req, res) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   const url = req.url.split('?')[0];
   if (url === '/health') {
     send(res, 200, JSON.stringify({ status: 'ok', uptime: Math.round(process.uptime()) }), 'application/json; charset=utf-8');

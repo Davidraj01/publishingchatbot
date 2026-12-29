@@ -130,3 +130,10 @@
   .chat-tools .icon-btn { width: 34px; height: 34px; }
   .kavira-widget .chat-shell { top: 6px; right: 6px; bottom: 6px; left: 6px; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
