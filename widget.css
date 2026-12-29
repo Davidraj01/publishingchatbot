@@ -23,8 +23,8 @@
   background: #ffffff;
   cursor: pointer;
   box-shadow:
-    0 8px 24px -6px rgba(15, 23, 42, .35),
-    0 0 0 1px rgba(15, 23, 42, .08);
+    0 8px 24px -6px rgba(60, 40, 20, .35),
+    0 0 0 1px rgba(60, 40, 20, .08);
   transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease, visibility .2s ease;
 }
 .kavira-launcher::after { display: none; }
@@ -42,8 +42,8 @@
 .kavira-launcher:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 12px 28px -6px rgba(15, 23, 42, .4),
-    0 0 0 1px rgba(15, 23, 42, .1);
+    0 12px 28px -6px rgba(60, 40, 20, .4),
+    0 0 0 1px rgba(60, 40, 20, .1);
 }
 .kavira-launcher:active { transform: translateY(-1px) scale(.98); }
 .kavira-launcher:focus-visible { outline: 3px solid #0d9488; outline-offset: 5px; }
@@ -81,11 +81,11 @@
   min-height: 0;
   transform-origin: 100% 100%;
   border-radius: 20px;
-  border: 1px solid rgba(15, 23, 42, .08);
-  box-shadow: 0 24px 60px -20px rgba(15, 23, 42, .25);
+  border: 1px solid rgba(60, 40, 20, .08);
+  box-shadow: 0 24px 60px -20px rgba(60, 40, 20, .25);
 }
-.close-chat-btn { color: #0f172a; }
-.close-chat-btn:hover { transform: rotate(90deg); color: #0f172a; }
+.close-chat-btn { color: #1a1612; }
+.close-chat-btn:hover { transform: rotate(90deg); color: #1a1612; }
 .chat-tools { gap: 6px; }
 
 /* ----------------------------------------------------------- animations */
