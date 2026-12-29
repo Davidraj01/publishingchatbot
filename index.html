@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Serif+Tamil:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=12">
-  <link rel="stylesheet" href="widget.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="widget.css?v=11">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0d9488">
 </head>
@@ -86,7 +86,9 @@
   <div class="kavira-widget" id="kaviraWidget">
     <button class="kavira-launcher" id="kaviraLauncher" type="button" aria-label="Open chat with Kavira, the Story Keeper" aria-expanded="false" aria-controls="kaviraPanel">
       <img src="assets/kavira-veyl.jpg" alt="" width="160" height="160">
-      <span class="launcher-dot" aria-hidden="true"></span>
+      <span class="launcher-badge" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 5h16v11H7l-3 3V5Z" fill="currentColor" stroke="none"/></svg>
+      </span>
     </button>
 
     <section class="chat-shell" id="kaviraPanel" aria-label="Chat with Kavira, the Story Keeper" hidden>

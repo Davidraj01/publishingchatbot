@@ -1229,6 +1229,7 @@ body.theme-dark { background: linear-gradient(160deg, #0b0f14 0%, #141a22 100%);
 .theme-dark .drawer-head h2 { color: #e8e2d6; }
 .theme-dark .saved-item, .theme-dark .stop { background: transparent; }
 .theme-dark .kavira-launcher { background: #1a1f28; box-shadow: 0 8px 24px -6px rgba(0, 0, 0, .5), 0 0 0 1px rgba(232, 226, 214, .08); }
+.theme-dark .launcher-badge { border-color: #1a1f28; }
 .theme-dark .launcher-dot { border-color: #1a1f28; }
 .theme-dark .toast { background: #1a1f28; color: #e8e2d6; border-color: rgba(232, 226, 214, .1); }
 .theme-dark .scroll-to-bottom { background: #1a1f28; color: #e8e2d6; border-color: rgba(232, 226, 214, .1); }
