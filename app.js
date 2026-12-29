@@ -552,4 +552,6 @@
   }
 
   init();
+  // the publisher's website opens this page with ?open=1 so the chat is already open
+  try { if (new URLSearchParams(location.search).get('open') === '1') openChat(); } catch (e) {}
 })();
