@@ -4,8 +4,16 @@ A chat widget for **Davidraj International Publications**. The page shows only K
 
 ## Run it
 
+Node.js (default):
+
 ```bash
 node server.js
+```
+
+Python (alternative, standard library only):
+
+```bash
+python server.py
 ```
 
 Open <http://127.0.0.1:4173/>. Click Kavira's icon at the bottom-right.
@@ -29,7 +37,6 @@ No install, no build step, and no API key are needed.
 - **Reading Threads:** a mood or goal returns three connected books in a reading order, with cover, price, pages, and language.
 - **Real catalogue:** 31 titles, 16 English and 15 Tamil. Prices, author details, and policies come from the public website data fetched on 2026-12-29.
 - **Book search and practical help:** title lookup, prices, buying, e-books, delivery, refunds, contact details, Tamil shelf, short reads, and the author.
-- **My thread:** pin books from any thread. Pins stay in this browser's `localStorage`.
 - **Chat memory:** the conversation also stays in `localStorage`. `New chat` clears the messages, not the pinned books.
 - **Privacy:** everything runs in the browser. No message is sent to a server.
 - **Accessibility:** keyboard usable, focus returns to the launcher after closing, the launcher has `aria-expanded`, and motion is reduced when the OS asks for it.
