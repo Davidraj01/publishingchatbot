@@ -1,4 +1,4 @@
-/* Kavira — the Story Keeper chat engine.
+/* Kavira — chat engine.
    Works fully in the browser from the official catalogue in data.js. No API key, no server. */
 (function () {
   'use strict';
@@ -770,14 +770,14 @@
       const h = new Date().getHours();
       const greet = h < 12 ? 'Good morning' : (h < 17 ? 'Good afternoon' : 'Good evening');
       return {
-        text: greet + ", reader. I'm Kavira, the Story Keeper. Tell me how you feel, what you want to learn, or who you are reading for. I will pull a small reading thread from the shelves of Davidraj International Publications.",
+        text: greet + ", reader. I'm Kavira. Tell me how you feel, what you want to learn, or who you are reading for. I will pull a small reading thread from the shelves of Davidraj International Publications.",
         chips: STARTER_CHIPS.slice()
       };
     }
 
     function aboutKavira() {
       return {
-        text: "I'm Kavira Veyl, the Story Keeper of Davidraj International Publications. I was born from the margin notes of a forgotten manuscript, and I now help readers find their next page.\n\nI work only from the official catalogue, so I will never invent a title, a price, or a policy.",
+        text: "I'm Kavira Veyl of Davidraj International Publications. I was born from the margin notes of a forgotten manuscript, and I now help readers find their next page.\n\nI work only from the official catalogue, so I will never invent a title, a price, or a policy.",
         chips: ['Show me a thread', 'Meet the author', 'How do I buy?']
       };
     }
@@ -939,7 +939,7 @@
         rest = rest.replace(/^(kavira|there|dear|friend)\b[\s,!.]*/, '').trim();
         if (!rest || /^(how are you|how r u|how are things|nice to meet you|good to see you|whats up|what is up)$/.test(rest)) {
           return {
-            text: "Hello, reader. I'm Kavira, the Story Keeper. I can pull a reading thread from the shelf, find a title, or help with prices, delivery, and the author. What shall we open today?",
+            text: "Hello, reader. I'm Kavira. I can pull a reading thread from the shelf, find a title, or help with prices, delivery, and the author. What shall we open today?",
             chips: STARTER_CHIPS.slice()
           };
         }

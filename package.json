@@ -1,7 +1,7 @@
 {
-  "name": "kavira-story-keeper",
+  "name": "kavira",
   "version": "1.0.0",
-  "description": "Icon-launched chatbot for Davidraj International Publications, powered by Kavira, the Story Keeper.",
+  "description": "Icon-launched chatbot for Davidraj International Publications, powered by Kavira.",
   "main": "server.js",
   "private": true,
   "scripts": {

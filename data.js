@@ -1,4 +1,4 @@
-/* Official catalogue data for Kavira, the Story Keeper. Generated from the public website API on 2026-12-29. */
+/* Official catalogue data for Kavira. Generated from the public website API on 2026-12-29. */
 window.KAVIRA_DATA = {
   "source": "https://www.davidrajpublications.com/ (public catalogue, fetched 2026-12-29)",
   "site": {

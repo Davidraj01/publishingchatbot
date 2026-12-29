@@ -7,6 +7,7 @@ const path = require('path');
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 4173;
+const HOST = process.env.HOST || '127.0.0.1';
 
 /* Simple in-memory rate limit for the chat endpoint. */
 const RATE_LIMIT = Number(process.env.RATE_LIMIT_PER_MIN) || 30;
@@ -156,8 +157,8 @@ const server = http.createServer(function (req, res) {
   serveStatic(req, res);
 });
 
-server.listen(PORT, '127.0.0.1', function () {
-  console.log('Kavira server running at http://127.0.0.1:' + PORT + '/');
+server.listen(PORT, HOST, function () {
+  console.log('Kavira server running at http://' + HOST + ':' + PORT + '/');
   if (!process.env.GROQ_API_KEY) console.log('No GROQ_API_KEY found. Live AI is off; the local engine will answer.');
 });
 

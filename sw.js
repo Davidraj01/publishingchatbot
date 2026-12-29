@@ -1,5 +1,5 @@
 /* Service worker: caches the app shell for offline use. */
-const CACHE = 'kavira-v1';
+const CACHE = 'kavira-v2';
 const SHELL = [
   '/',
   '/index.html',

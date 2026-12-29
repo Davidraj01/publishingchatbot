@@ -1,4 +1,4 @@
-# Kavira, the Story Keeper — icon-launched chatbot
+# Kavira — icon-launched chatbot
 
 A chat widget for **Davidraj International Publications**. The page shows only Kavira's small portrait icon in the bottom-right corner. The chat opens when a reader clicks the icon. There is no other page content.
 

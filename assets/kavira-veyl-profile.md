@@ -1,4 +1,4 @@
-# Kavira Veyl — The Story Keeper
+# Kavira Veyl
 
 **Role:** Original mascot for the David Raj Publications chatbot
 

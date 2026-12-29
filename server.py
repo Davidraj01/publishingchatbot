@@ -15,6 +15,7 @@ from http import HTTPStatus
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PORT = int(os.environ.get("PORT", "4173"))
+HOST = os.environ.get("HOST", "127.0.0.1")
 RATE_LIMIT = int(os.environ.get("RATE_LIMIT_PER_MIN", "30"))
 
 # Load .env without a dependency.
@@ -179,9 +180,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
 START_TIME = time.time()
 
 if __name__ == "__main__":
-    with socketserver.ThreadingTCPServer(("127.0.0.1", PORT), Handler) as httpd:
+    with socketserver.ThreadingTCPServer((HOST, PORT), Handler) as httpd:
         httpd.allow_reuse_address = True
-        print("Kavira server (Python) running at http://127.0.0.1:{}/".format(PORT))
+        print("Kavira server (Python) running at http://{}:{}/".format(HOST, PORT))
         if not os.environ.get("GROQ_API_KEY"):
             print("No GROQ_API_KEY found. Live AI is off; the local engine will answer.")
         try:

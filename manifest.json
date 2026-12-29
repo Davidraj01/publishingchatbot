@@ -1,7 +1,7 @@
 {
-  "name": "Kavira — Story Keeper",
+  "name": "Kavira",
   "short_name": "Kavira",
-  "description": "Chat with Kavira, the Story Keeper of Davidraj International Publications.",
+  "description": "Chat with Kavira of Davidraj International Publications.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#1a1612",

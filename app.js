@@ -1,4 +1,4 @@
-/* Kavira — browser UI for the Story Keeper chat. */
+/* Kavira — browser UI for the chat. */
 (function () {
   'use strict';
 
@@ -20,7 +20,7 @@
     }).join('\n');
   }
 
-  const SYSTEM_PROMPT = 'You are Kavira, the Story Keeper for Davidraj International Publications. '
+  const SYSTEM_PROMPT = 'You are Kavira for Davidraj International Publications. '
     + 'Speak in short, simple sentences. Use active voice. Use plain English. '
     + 'Help readers find books, answer price, delivery, refund, privacy, author, and order questions. '
     + 'Never invent a title, price, or policy. If you do not know, say so and point to +91 9994401291 or davidrajpublications@gmail.com. '
@@ -215,7 +215,7 @@
     return '<article class="msg msg-bot">'
       + '<img class="msg-avatar" src="assets/kavira-veyl.jpg" alt="" width="64" height="64">'
       + '<div class="msg-main">'
-      + '<p class="msg-meta">Kavira <span>Story Keeper</span></p>'
+      + '<p class="msg-meta">Kavira</p>'
       + '<div class="bubble">' + linkify(r.text || '') + cta + covers + '</div>'
       + (r.thread ? renderThread(r.thread) : '')
       + '<div class="msg-foot"><span class="msg-time">' + esc(ts) + '</span>'
