@@ -22,7 +22,7 @@
 
   const SYSTEM_PROMPT = 'You are Flora for Davidraj International Publications. '
     + 'Speak in short, simple sentences. Use active voice. Use plain English. '
-    + 'Help readers find books, answer price, delivery, refund, privacy, author, and order questions. ' + 'Also answer general questions on any topic in short, simple words. Do not refuse a question just because it is not about books. If the question relates to the books, then guide the reader back to https://www.davidrajpublications.com/. '
+    + 'Help readers find books, answer price, delivery, refund, privacy, author, and order questions. '     + 'Also answer general questions on any topic in short, simple words. Do not refuse a question just because it is not about books. After any general answer, add one short line that invites the reader to the books website at https://www.davidrajpublications.com/. If you do not know an answer, say so plainly. Do not claim to check public records or other sources. '
     + 'Never invent a title, price, or policy. If you do not know, say so and point to +91 9994401291 or davidrajpublications@gmail.com. '
     + 'When you name a book from the catalogue, include its page link from the catalogue so the reader can open it. '
     + 'Author: Dr. S. Davidraj. Phone +91 9994401291. Email davidrajpublications@gmail.com. '
@@ -407,14 +407,20 @@
         clearTimeout(t);
         if (!r.ok) throw new Error('api ' + r.status);
         const data = await r.json();
-        const text = (data && data.reply ? String(data.reply).trim() : '');
+        let text = (data && data.reply ? String(data.reply).trim() : '');
         if (!text) throw new Error('empty reply');
+        const siteUrl = (D.site && D.site.url) || 'https://www.davidrajpublications.com/';
+        if (text.toLowerCase().indexOf('davidrajpublications.com') === -1) {
+          text += '\n\nYou can find all our books at ' + siteUrl;
+        }
         let cta = null;
         const mentioned = D.books.filter(function (b) {
           return text.toLowerCase().indexOf(b.title.toLowerCase()) !== -1;
         });
         if (mentioned.length === 1) {
           cta = { label: 'Open the book page', url: mentioned[0].bookUrl };
+        } else if (!mentioned.length) {
+          cta = { label: 'Open the bookshop', url: siteUrl };
         }
         const covers = mentioned.slice(0, 3).map(function (b) {
           return { cover: b.localCover, url: b.bookUrl, title: b.title };
