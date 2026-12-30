@@ -1,4 +1,4 @@
-/* Kavira — chat engine.
+/* Flora — chat engine.
    Works fully in the browser from the official catalogue in data.js. No API key, no server. */
 (function () {
   'use strict';
@@ -16,7 +16,7 @@
 
   const TAMIL_RE = /[\u0B80-\u0BFF]/;
 
-  const STOP = new Set(('a an the and or but if then so of to in on at by for with from into onto about as is are was were be been being am do does did done have has had i me my mine we us our you your yours he she it its they them their this that these those what which who whom whose when where why how can could should would will just very really quite too also than there here not no yes ok okay please pls plz hi hello hey hai kavira book books something anything thing things want need looking look find show give tell recommend suggestion suggestions read reading good best nice great more another different else one some any').split(' '));
+  const STOP = new Set(('a an the and or but if then so of to in on at by for with from into onto about as is are was were be been being am do does did done have has had i me my mine we us our you your yours he she it its they them their this that these those what which who whom whose when where why how can could should would will just very really quite too also than there here not no yes ok okay please pls plz hi hello hey hai flora book books something anything thing things want need looking look find show give tell recommend suggestion suggestions read reading good best nice great more another different else one some any').split(' '));
 
   const TITLE_STOP = new Set(('the a an of to in on for and or is are be being been am you your yours my we our it its this that will never come again more how what why who do does can not no with from at as by into up out all always before').split(' '));
 
@@ -770,14 +770,14 @@
       const h = new Date().getHours();
       const greet = h < 12 ? 'Good morning' : (h < 17 ? 'Good afternoon' : 'Good evening');
       return {
-        text: greet + ", reader. I'm Kavira. Tell me how you feel, what you want to learn, or who you are reading for. I will pull a small reading thread from the shelves of Davidraj International Publications.",
+        text: greet + ", reader. I'm Flora. Tell me how you feel, what you want to learn, or who you are reading for. I will pull a small reading thread from the shelves of Davidraj International Publications.",
         chips: STARTER_CHIPS.slice()
       };
     }
 
-    function aboutKavira() {
+    function aboutFlora() {
       return {
-        text: "I'm Kavira Veyl of Davidraj International Publications. I was born from the margin notes of a forgotten manuscript, and I now help readers find their next page.\n\nI work only from the official catalogue, so I will never invent a title, a price, or a policy.",
+        text: "I'm Flora Veyl of Davidraj International Publications. I was born from the margin notes of a forgotten manuscript, and I now help readers find their next page.\n\nI work only from the official catalogue, so I will never invent a title, a price, or a policy.",
         chips: ['Show me a thread', 'Meet the author', 'How do I buy?']
       };
     }
@@ -825,7 +825,7 @@
 
     function privacyResponse() {
       return {
-        text: 'This chat runs inside your browser. Kavira does not send your messages to a server. Your conversation and pinned books are saved only in this browser’s storage.\n\n“New thread” clears the conversation. “Clear thread” in My thread removes the pinned books. The main bookshop has its own privacy policy for orders and payments.',
+        text: 'This chat runs inside your browser. Flora does not send your messages to a server. Your conversation and pinned books are saved only in this browser’s storage.\n\n“New thread” clears the conversation. “Clear thread” in My thread removes the pinned books. The main bookshop has its own privacy policy for orders and payments.',
         cta: { label: 'Read the bookshop privacy policy', url: 'https://www.davidrajpublications.com/page/privacy-policy' },
         chips: ['Who are you?', 'Show me a thread', 'Contact the publisher']
       };
@@ -936,10 +936,10 @@
       /* 2. Greetings. Strip a leading greeting so "hi, I feel stuck" still works. */
       if (GREETING_RE.test(n)) {
         let rest = n.replace(GREETING_RE, '').trim();
-        rest = rest.replace(/^(kavira|there|dear|friend)\b[\s,!.]*/, '').trim();
+        rest = rest.replace(/^(flora|there|dear|friend)\b[\s,!.]*/, '').trim();
         if (!rest || /^(how are you|how r u|how are things|nice to meet you|good to see you|whats up|what is up)$/.test(rest)) {
           return {
-            text: "Hello, reader. I'm Kavira. I can pull a reading thread from the shelf, find a title, or help with prices, delivery, and the author. What shall we open today?",
+            text: "Hello, reader. I'm Flora. I can pull a reading thread from the shelf, find a title, or help with prices, delivery, and the author. What shall we open today?",
             chips: STARTER_CHIPS.slice()
           };
         }
@@ -961,9 +961,9 @@
         return { text: 'Good. I am here when you want to turn the next page.', chips: ['Recommend a book for me', 'Books in Tamil', 'Meet the author'] };
       }
 
-      /* 4. About Kavira and what she can do. */
-      if (/(who are you|what are you|your name|about kavira|who is kavira|what is kavira|tell me about yourself)/.test(n)) {
-        return aboutKavira();
+      /* 4. About Flora and what she can do. */
+      if (/(who are you|what are you|your name|about flora|who is flora|what is flora|tell me about yourself)/.test(n)) {
+        return aboutFlora();
       }
       if (/^(what can you do|how can you help|what do you do|what should i ask|how does this work|how do (reading )?threads work|how do you work|^help$)/.test(n)) {
         return capabilities();
@@ -1159,5 +1159,5 @@
     };
   }
 
-  window.KaviraEngine = { create: createEngine };
+  window.FloraEngine = { create: createEngine };
 })();

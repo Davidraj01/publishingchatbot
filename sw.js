@@ -1,5 +1,5 @@
 /* Service worker: caches the app shell for offline use. */
-const CACHE = 'kavira-v3';
+const CACHE = 'flora-v3';
 const SHELL = [
   '/',
   '/index.html',
@@ -8,7 +8,7 @@ const SHELL = [
   '/app.js',
   '/data.js',
   '/engine.js',
-  '/assets/kavira-veyl.jpg',
+  '/assets/flora-veyl.jpg',
   '/manifest.json'
 ];
 

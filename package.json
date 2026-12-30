@@ -1,7 +1,7 @@
 {
-  "name": "kavira",
+  "name": "flora",
   "version": "1.0.0",
-  "description": "Icon-launched chatbot for Davidraj International Publications, powered by Kavira.",
+  "description": "Icon-launched chatbot for Davidraj International Publications, powered by Flora.",
   "main": "server.js",
   "private": true,
   "scripts": {

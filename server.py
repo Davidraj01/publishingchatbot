@@ -1,4 +1,4 @@
-"""Python backend for Kavira: serves the site and proxies Groq calls.
+"""Python backend for Flora: serves the site and proxies Groq calls.
 
 Run with:  python server.py
 Requires Python 3.8+ (standard library only).
@@ -146,7 +146,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             headers={
                 "Authorization": "Bearer " + key,
                 "Content-Type": "application/json",
-                "User-Agent": "KaviraServer/1.0",
+                "User-Agent": "FloraServer/1.0",
             },
             method="POST",
         )
@@ -182,7 +182,7 @@ START_TIME = time.time()
 if __name__ == "__main__":
     with socketserver.ThreadingTCPServer((HOST, PORT), Handler) as httpd:
         httpd.allow_reuse_address = True
-        print("Kavira server (Python) running at http://{}:{}/".format(HOST, PORT))
+        print("Flora server (Python) running at http://{}:{}/".format(HOST, PORT))
         if not os.environ.get("GROQ_API_KEY"):
             print("No GROQ_API_KEY found. Live AI is off; the local engine will answer.")
         try:

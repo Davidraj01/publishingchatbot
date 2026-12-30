@@ -1,13 +1,13 @@
-/* Kavira — browser UI for the chat. */
+/* Flora — browser UI for the chat. */
 (function () {
   'use strict';
 
-  const D = window.KAVIRA_DATA;
-  const engine = window.KaviraEngine.create(D);
+  const D = window.FLORA_DATA;
+  const engine = window.FloraEngine.create(D);
   const bySlug = {};
   D.books.forEach(function (b) { bySlug[b.slug] = b; });
 
-  const STORAGE_KEY = 'kavira-story-keeper-v1';
+  const STORAGE_KEY = 'flora-story-keeper-v1';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const sym = D.site.currencySymbol || '₹';
 
@@ -20,7 +20,7 @@
     }).join('\n');
   }
 
-  const SYSTEM_PROMPT = 'You are Kavira for Davidraj International Publications. '
+  const SYSTEM_PROMPT = 'You are Flora for Davidraj International Publications. '
     + 'Speak in short, simple sentences. Use active voice. Use plain English. '
     + 'Help readers find books, answer price, delivery, refund, privacy, author, and order questions. '
     + 'Never invent a title, price, or policy. If you do not know, say so and point to +91 9994401291 or davidrajpublications@gmail.com. '
@@ -40,9 +40,9 @@
     themeBtn: $('themeBtn'),
     exportBtn: $('exportBtn'),
     toast: $('toast'),
-    widget: $('kaviraWidget'),
-    launcher: $('kaviraLauncher'),
-    panel: $('kaviraPanel'),
+    widget: $('floraWidget'),
+    launcher: $('floraLauncher'),
+    panel: $('floraPanel'),
     closeChatBtn: $('closeChatBtn')
   };
   const pageEls = [
@@ -180,7 +180,7 @@
       + '<p class="thread-meta">' + esc(thread.meta || '') + '</p>'
       + '</header>'
       + '<ol class="thread-stops">' + stops + '</ol>'
-      + '<footer class="thread-foot"><span>Official catalogue · prices from the publisher’s pages</span><span class="thread-mark">KAVIRA · THREAD</span></footer>'
+      + '<footer class="thread-foot"><span>Official catalogue · prices from the publisher’s pages</span><span class="thread-mark">FLORA · THREAD</span></footer>'
       + '</section>';
   }
 
@@ -213,9 +213,9 @@
     }
     const ts = m.ts ? formatTime(m.ts) : '';
     return '<article class="msg msg-bot">'
-      + '<img class="msg-avatar" src="assets/kavira-veyl.jpg" alt="" width="64" height="64">'
+      + '<img class="msg-avatar" src="assets/flora-veyl.jpg" alt="" width="64" height="64">'
       + '<div class="msg-main">'
-      + '<p class="msg-meta">Kavira</p>'
+      + '<p class="msg-meta">Flora</p>'
       + '<div class="bubble">' + linkify(r.text || '') + cta + covers + '</div>'
       + (r.thread ? renderThread(r.thread) : '')
       + '<div class="msg-foot"><span class="msg-time">' + esc(ts) + '</span>'
@@ -273,7 +273,7 @@
     els.chips.scrollLeft = 0;
   }
 
-  /* The chat stays closed until the reader clicks Kavira's floating icon. */
+  /* The chat stays closed until the reader clicks Flora's floating icon. */
   function openChat() {
     if (state.panelOpen) return;
     state.panelOpen = true;
@@ -301,7 +301,7 @@
     const isDark = theme === 'dark';
     document.documentElement.classList.toggle('theme-dark', isDark);
     document.body.classList.toggle('theme-dark', isDark);
-    try { localStorage.setItem('kavira-theme', theme); } catch (e) {}
+    try { localStorage.setItem('flora-theme', theme); } catch (e) {}
     const use = isDark ? '#i-sun' : '#i-moon';
     els.themeBtn.querySelector('use').setAttribute('href', use);
     els.themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
@@ -312,7 +312,7 @@
   }
   function exportChat() {
     const lines = state.messages.map(function (m) {
-      const who = m.role === 'user' ? 'You' : 'Kavira';
+      const who = m.role === 'user' ? 'You' : 'Flora';
       const text = m.role === 'user' ? (m.text || '') : (m.response && m.response.text ? m.response.text : '');
       const time = m.ts ? new Date(m.ts).toLocaleString() : '';
       return '[' + time + '] ' + who + ': ' + text;
@@ -321,7 +321,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'kavira-conversation.txt';
+    a.download = 'flora-conversation.txt';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -333,7 +333,7 @@
 
   function typingMarkup() {
     return '<div class="msg msg-bot msg-typing" id="typingRow" aria-hidden="true">'
-      + '<img class="msg-avatar" src="assets/kavira-veyl.jpg" alt="" width="64" height="64">'
+      + '<img class="msg-avatar" src="assets/flora-veyl.jpg" alt="" width="64" height="64">'
       + '<div class="msg-main"><div class="typing-bubble"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div></div>'
       + '</div>';
   }
@@ -534,7 +534,7 @@
 
   function init() {
     let theme = 'light';
-    try { theme = localStorage.getItem('kavira-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+    try { theme = localStorage.getItem('flora-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
     applyTheme(theme);
     const restored = load();
     if (!restored) {

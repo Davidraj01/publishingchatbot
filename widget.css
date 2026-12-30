@@ -1,6 +1,6 @@
-/* Floating launcher: only Kavira's icon shows until it is clicked. */
+/* Floating launcher: only Flora's icon shows until it is clicked. */
 
-.kavira-widget {
+.flora-widget {
   position: fixed;
   right: 24px;
   bottom: 24px;
@@ -10,9 +10,9 @@
   justify-content: flex-end;
   pointer-events: none;
 }
-.kavira-widget > * { pointer-events: auto; }
+.flora-widget > * { pointer-events: auto; }
 
-.kavira-launcher {
+.flora-launcher {
   position: relative;
   width: 56px;
   height: 56px;
@@ -27,8 +27,8 @@
     0 0 0 1px rgba(60, 40, 20, .08);
   transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease, visibility .2s ease;
 }
-.kavira-launcher::after { display: none; }
-.kavira-launcher > img {
+.flora-launcher::after { display: none; }
+.flora-launcher > img {
   display: block;
   width: 100%;
   height: 100%;
@@ -39,14 +39,14 @@
   object-position: 50% 16%;
   pointer-events: none;
 }
-.kavira-launcher:hover {
+.flora-launcher:hover {
   transform: translateY(-2px);
   box-shadow:
     0 10px 24px -4px rgba(60, 40, 20, .35),
     0 0 0 1px rgba(60, 40, 20, .1);
 }
-.kavira-launcher:active { transform: translateY(-1px) scale(.97); }
-.kavira-launcher:focus-visible { outline: 3px solid #0d9488; outline-offset: 4px; }
+.flora-launcher:active { transform: translateY(-1px) scale(.97); }
+.flora-launcher:focus-visible { outline: 3px solid #0d9488; outline-offset: 4px; }
 
 .launcher-dot {
   position: absolute;
@@ -85,7 +85,7 @@
 }
 
 /* The launcher steps aside while the chat is open. */
-.kavira-widget.is-open .kavira-launcher {
+.flora-widget.is-open .flora-launcher {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -93,7 +93,7 @@
 }
 
 /* Chat panel stays fully inside the screen at every size. */
-.kavira-widget .chat-shell {
+.flora-widget .chat-shell {
   position: fixed;
   right: 24px;
   bottom: 24px;
@@ -131,11 +131,11 @@
 /* ----------------------------------------------------------- responsive */
 
 @media (max-width: 680px) {
-  .kavira-widget { right: 14px; bottom: 14px; }
-  .kavira-launcher { width: 56px; height: 56px; }
+  .flora-widget { right: 14px; bottom: 14px; }
+  .flora-launcher { width: 56px; height: 56px; }
   .launcher-dot { width: 14px; height: 14px; border-width: 2.5px; }
 
-  .kavira-widget .chat-shell {
+  .flora-widget .chat-shell {
     position: fixed;
     top: 8px;
     right: 8px;
@@ -157,7 +157,7 @@
   .chat-tools { gap: 5px; }
   .tool-btn { height: 34px; padding: 0 6px 0 8px; }
   .chat-tools .icon-btn { width: 34px; height: 34px; }
-  .kavira-widget .chat-shell { top: 6px; right: 6px; bottom: 6px; left: 6px; }
+  .flora-widget .chat-shell { top: 6px; right: 6px; bottom: 6px; left: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,6 @@
-# Kavira — icon-launched chatbot
+# Flora — icon-launched chatbot
 
-A chat widget for **Davidraj International Publications**. The page shows only Kavira's small portrait icon in the bottom-right corner. The chat opens when a reader clicks the icon. There is no other page content.
+A chat widget for **Davidraj International Publications**. The page shows only Flora's small portrait icon in the bottom-right corner. The chat opens when a reader clicks the icon. There is no other page content.
 
 ## Run it
 
@@ -16,7 +16,7 @@ Python (alternative, standard library only):
 python server.py
 ```
 
-Open <http://127.0.0.1:4173/>. Click Kavira's icon at the bottom-right.
+Open <http://127.0.0.1:4173/>. Click Flora's icon at the bottom-right.
 
 The server serves the site and proxies live AI replies. The site still works without an API key; the local catalogue engine answers instead.
 
@@ -33,7 +33,7 @@ No install, no build step, and no API key are needed.
 
 ## What works
 
-- **Icon launcher:** click Kavira's portrait to open the chat. The X button or `Esc` closes it, and the icon returns.
+- **Icon launcher:** click Flora's portrait to open the chat. The X button or `Esc` closes it, and the icon returns.
 - **Reading Threads:** a mood or goal returns three connected books in a reading order, with cover, price, pages, and language.
 - **Real catalogue:** 31 titles, 16 English and 15 Tamil. Prices, author details, and policies come from the public website data fetched on 2026-12-29.
 - **Book search and practical help:** title lookup, prices, buying, e-books, delivery, refunds, contact details, Tamil shelf, short reads, and the author.
@@ -53,9 +53,9 @@ The replies come from a local catalogue engine in `engine.js`, not from a live A
 | `app.js` | Launcher, panel, messages, pins, drawer, storage, and focus behaviour |
 | `engine.js` | Offline chat logic and all Reading Thread content |
 | `data.js` | Official catalogue data (books, prices, author, contacts) |
-| `assets/kavira-veyl.jpg` | Kavira's character image and launcher icon |
+| `assets/flora-veyl.jpg` | Flora's character image and launcher icon |
 | `assets/covers/` | 31 book cover thumbnails |
-| `assets/kavira-veyl-profile.md` | Character profile and chatbot voice notes |
+| `assets/flora-veyl-profile.md` | Character profile and chatbot voice notes |
 | `server.js` | Serves the site and proxies Groq replies |
 | `.env.example` | Template for the Groq API key |
 
@@ -63,8 +63,8 @@ The replies come from a local catalogue engine in `engine.js`, not from a live A
 
 The widget is plain HTML, CSS, and JavaScript. To add it to the existing site:
 
-1. Upload `data.js`, `engine.js`, `app.js`, `styles.css`, `widget.css`, and `assets/` alongside the site (or under `/kavira/`).
-2. Copy the `.kavira-widget` block from `index.html` into the site page, just before `</body>`.
+1. Upload `data.js`, `engine.js`, `app.js`, `styles.css`, `widget.css`, and `assets/` alongside the site (or under `/flora/`).
+2. Copy the `.flora-widget` block from `index.html` into the site page, just before `</body>`.
 3. Load `widget.css` after the site styles and keep `styles.css` scoped or loaded with it.
 4. Load `data.js`, `engine.js`, and `app.js` at the end of `<body>`.
 

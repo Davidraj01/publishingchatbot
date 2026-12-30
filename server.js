@@ -1,4 +1,4 @@
-/* Small server for Kavira: serves the site and proxies Groq calls. */
+/* Small server for Flora: serves the site and proxies Groq calls. */
 'use strict';
 
 const http = require('http');
@@ -158,7 +158,7 @@ const server = http.createServer(function (req, res) {
 });
 
 server.listen(PORT, HOST, function () {
-  console.log('Kavira server running at http://' + HOST + ':' + PORT + '/');
+  console.log('Flora server running at http://' + HOST + ':' + PORT + '/');
   if (!process.env.GROQ_API_KEY) console.log('No GROQ_API_KEY found. Live AI is off; the local engine will answer.');
 });
 
