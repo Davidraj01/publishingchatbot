@@ -147,7 +147,7 @@ async function handleChat(req, res) {
 
 const server = http.createServer(function (req, res) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Content-Security-Policy', "frame-ancestors 'self' https://www.davidrajpublications.com https://davidrajpublications.com https://david-books-website-frontend.vercel.app");
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   const url = req.url.split('?')[0];
   if (url === '/health') {

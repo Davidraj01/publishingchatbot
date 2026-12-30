@@ -289,6 +289,11 @@
   }
 
   function closeChat() {
+    if (document.documentElement.classList.contains('flora-embed')) {
+      // The bookshop page holds the chat in a box. Ask it to hide the box.
+      try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'flora:close' }, '*'); } catch (e) {}
+      return;
+    }
     if (!state.panelOpen) return;
     state.panelOpen = false;
     els.panel.hidden = true;
@@ -562,6 +567,16 @@
   }
 
   init();
-  // the publisher's website opens this page with ?open=1 so the chat is already open
-  try { if (new URLSearchParams(location.search).get('open') === '1') openChat(); } catch (e) {}
+  // The publisher's website opens this page in a box with ?embed=1, so only the chat shows.
+  // Other links open it with ?open=1 so the chat is already open.
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('embed') === '1') {
+      document.documentElement.classList.add('flora-embed');
+      document.body.classList.add('flora-embed');
+      openChat();
+    } else if (q.get('open') === '1') {
+      openChat();
+    }
+  } catch (e) {}
 })();

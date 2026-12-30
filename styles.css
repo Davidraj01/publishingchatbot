@@ -1240,3 +1240,23 @@ body.theme-dark { background: linear-gradient(160deg, #0b0f14 0%, #141a22 100%);
 .theme-dark .msg-fb { color: #8a7f72; }
 .theme-dark .msg-fb:hover { background: #2a3140; color: #e8e2d6; }
 .theme-dark .msg-fb[aria-pressed="true"] { color: #2dd4bf; }
+
+/* ----------------------------------------------------------- embed mode */
+/* The bookshop page puts the chat in a box. Only the chat shows: no page background, no launcher. */
+html.flora-embed, html.flora-embed body { height: 100%; overflow: hidden; background: #fcf3e1; }
+html.flora-embed body.theme-dark { background: #0b0f14; }
+html.flora-embed .flora-widget { position: static; display: block; pointer-events: auto; }
+html.flora-embed .flora-launcher { display: none !important; }
+html.flora-embed .flora-widget .chat-shell {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+  animation: none;
+}
