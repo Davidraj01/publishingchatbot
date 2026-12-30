@@ -119,7 +119,7 @@ async function handleChat(req, res) {
         model: model,
         messages: messages,
         temperature: 0.4,
-        max_tokens: 800
+        max_tokens: 1200
       }),
       signal: controller.signal
     });

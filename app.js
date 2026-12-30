@@ -5,7 +5,12 @@
   const D = window.FLORA_DATA;
   const engine = window.FloraEngine.create(D);
   const bySlug = {};
-  D.books.forEach(function (b) { bySlug[b.slug] = b; });
+  const byUrl = {};
+  D.books.forEach(function (b) {
+    bySlug[b.slug] = b;
+    byUrl[String(b.bookUrl || '').replace(/\/+$/, '').toLowerCase()] = b;
+  });
+  const SITE_URL = (D.site && D.site.url) || 'https://www.davidrajpublications.com/';
 
   const STORAGE_KEY = 'flora-story-keeper-v1';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,9 +27,9 @@
 
   const SYSTEM_PROMPT = 'You are Flora for Davidraj International Publications. '
     + 'Speak in short, simple sentences. Use active voice. Use plain English. '
-    + 'Help readers find books, answer price, delivery, refund, privacy, author, and order questions. '     + 'Also answer general questions on any topic in short, simple words. Do not refuse a question just because it is not about books. After any general answer, add one short line that invites the reader to the books website at https://www.davidrajpublications.com/. Always answer every question. Never refuse a question. If you are not sure, give your best short answer and say it may need checking. Do not claim to check public records or other sources. '
+    + 'Help readers find books, answer price, delivery, refund, privacy, author, and order questions. '     + 'Also answer general questions on any topic in short, simple words. Do not refuse a question just because it is not about books. After any general answer, the chat adds the "Visit our store" link for you. Do not write a website line or URL yourself. Always answer every question. Never refuse a question. If you are not sure, give your best short answer and say it may need checking. Do not claim to check public records or other sources. '
     + 'Never invent a title, price, or policy. If you do not know, say so and point to +91 9994401291 or davidrajpublications@gmail.com. '
-    + 'When you name a book from the catalogue, include its page link from the catalogue so the reader can open it. '
+    + 'When you name a book from the catalogue, write its title only. Do not write URLs, links, or a "Visit our" line. The chat adds a small card with the price and a View Book button for each book you name. '
     + 'Author: Dr. S. Davidraj. Phone +91 9994401291. Email davidrajpublications@gmail.com. '
     + 'Catalogue:\n' + buildCatalogueSummary();
 
@@ -70,14 +75,91 @@
     return esc(value).replace(/\n/g, '<br>');
   }
 
+  function bookFromUrl(url) {
+    const s = String(url || '').toLowerCase();
+    const m = s.match(/\/books\/([a-z0-9-]+)/);
+    if (m && bySlug[m[1]]) return bySlug[m[1]];
+    return byUrl[s.replace(/^https?:\/\//, 'https://').replace(/\/+$/, '')]
+      || byUrl['https://' + s.replace(/^https?:\/\//, '').replace(/\/+$/, '')] || null;
+  }
+
+  /* Short visible label, so long links do not wrap on a phone. */
+  function linkLabel(url) {
+    const clean = String(url || '').replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
+    const parts = clean.split('/');
+    const host = parts[0];
+    if (parts.length === 1) return host;
+    const tail = parts[parts.length - 1].replace(/[-_]/g, ' ');
+    if (parts.length === 2) return host + '/' + tail;
+    return tail.length <= 24 ? host + ' · ' + tail : host;
+  }
+
   function linkify(value) {
-    const escaped = esc(value);
-    return escaped.replace(/(https?:\/\/[^\s<]+)/g, function (url) {
+    const slots = [];
+    function hold(html) { slots.push(html); return '\u0000' + (slots.length - 1) + '\u0000'; }
+    let out = esc(value);
+    /* Markdown links: [Title](url) -> linked label, never a raw URL. */
+    out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (_, label, url) {
+      return hold('<a href="' + url + '" target="_blank" rel="noopener">' + label + '</a>');
+    });
+    /* Raw URLs: book page -> linked book title, other links -> short label. */
+    out = out.replace(/(https?:\/\/[^\s<]+)/g, function (url) {
       const m = url.match(/^(.*?)([.,;:!?)\]]+)$/);
       const clean = m ? m[1] : url;
       const tail = m ? m[2] : '';
-      return '<a href="' + clean + '" target="_blank" rel="noopener">' + clean + '</a>' + tail;
-    }).replace(/\n/g, '<br>');
+      const book = bookFromUrl(clean);
+      const label = book ? book.title : linkLabel(clean);
+      return hold('<a href="' + clean + '" target="_blank" rel="noopener">' + esc(label) + '</a>') + tail;
+    });
+    out = out.replace(/\u0000(\d+)\u0000/g, function (_, i) { return slots[Number(i)]; });
+    return out.replace(/\n/g, '<br>');
+  }
+
+  /* Remove raw URLs and cut-off "Visit our..." lines from an AI reply. */
+  function cleanAiText(text) {
+    let t = String(text == null ? '' : text).replace(/\r\n/g, '\n').trim();
+    const urlEnd = /(?:\n+|\s+)(?:https?:\/\/)?(?:www\.)?davidrajpublications\.com\S*[.,)]?\s*$/i;
+    const dropVisit = /(^|[\n.!?]\s*|\s+)(?:please\s+)?(?:visit|explore|shop|browse|discover|check out)\s+(?:our|the|us)\b[^\n]{0,110}$/i;
+    const dropParts = [
+      /(?:^|\n)\s*(?:website|store|bookshop|shop|our books|our store|popular books)\s*[:\-]?\s*$/i,
+      /(?:\n+|\s+)(?:to\s+)?(?:visit|browse|shop|explore|see|find)\b[^\n.!?]{0,60}?(?:store|website|site|bookshop|us)\s*[:\-.]?\s*$/i
+    ];
+    let changed = true;
+    while (changed) {
+      changed = false;
+      let a = t.replace(urlEnd, '').trim();
+      if (a !== t) { t = a; changed = true; }
+      a = t.replace(dropVisit, function (m, pre) {
+        const p = String(pre || '');
+        return /[.!?]/.test(p) ? p.trim() : '';
+      }).trim();
+      if (a !== t) { t = a; changed = true; }
+      for (let i = 0; i < dropParts.length; i += 1) {
+        const b = t.replace(dropParts[i], '').trim();
+        if (b !== t) { t = b; changed = true; }
+      }
+    }
+    t = t.replace(/\n{3,}/g, '\n\n');
+    t = t.replace(/[\s,;:\-–—]+$/, '').trim();
+    return t || String(text == null ? '' : text).trim();
+  }
+
+  function bookCardsMarkup(list) {
+    if (!Array.isArray(list) || !list.length) return '';
+    return '<div class="book-cards">' + list.map(function (b) {
+      const meta = [b.language === 'ta' ? 'Tamil' : 'English'];
+      if (b.ebookPages) meta.push(b.ebookPages.toLocaleString('en-IN') + ' pages');
+      const p = priceText(b);
+      return '<a class="book-card" href="' + esc(b.bookUrl) + '" target="_blank" rel="noopener">'
+        + '<img class="book-card-cover" src="' + esc(b.localCover) + '" alt="" width="42" height="63" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">'
+        + '<span class="book-card-info">'
+        + '<span class="book-card-title' + (b.language === 'ta' ? ' lang-ta' : '') + '">' + esc(b.title) + '</span>'
+        + '<span class="book-card-meta">' + esc(meta.join(' · ')) + '</span>'
+        + (p ? '<span class="book-card-price">' + esc(p) + '</span>' : '')
+        + '</span>'
+        + '<span class="book-card-btn">View Book</span>'
+        + '</a>';
+    }).join('') + '</div>';
   }
 
   function truncate(value, max) {
@@ -194,6 +276,11 @@
       cta = '<div class="cta-row"><a class="cta-link" href="' + esc(r.cta.url) + '" target="_blank" rel="noopener">'
         + esc(r.cta.label || 'Open link') + icon('i-up-right') + '</a></div>';
     }
+    const cards = bookCardsMarkup(r.cards);
+    const showSite = r.siteLink && !/davidrajpublications\.com/i.test(r.text || '');
+    const siteLine = showSite
+      ? '<div class="msg-site"><span>Visit our store:</span><a href="' + esc(SITE_URL) + '" target="_blank" rel="noopener">davidrajpublications.com' + icon('i-up-right') + '</a></div>'
+      : '';
     let covers = '';
     const coverList = Array.isArray(r.covers) ? r.covers : null;
     let singleBook = null;
@@ -217,7 +304,9 @@
       + '<div class="msg-main">'
       + '<p class="msg-meta">Flora</p>'
       + '<div class="bubble">' + linkify(r.text || '') + cta + covers + '</div>'
+      + cards
       + (r.thread ? renderThread(r.thread) : '')
+      + siteLine
       + '<div class="msg-foot"><span class="msg-time">' + esc(ts) + '</span>'
       + '<span class="msg-actions">'
       + '<button class="msg-copy" type="button" data-copy="' + esc(r.text || '') + '" aria-label="Copy message">' + icon('i-copy') + '</button>'
@@ -412,23 +501,15 @@
         clearTimeout(t);
         if (!r.ok) throw new Error('api ' + r.status);
         const data = await r.json();
-        let text = (data && data.reply ? String(data.reply).trim() : '');
-        if (!text) throw new Error('empty reply');
-        const siteUrl = (D.site && D.site.url) || 'https://www.davidrajpublications.com/';
-        if (text.toLowerCase().indexOf('davidrajpublications.com') === -1) {
-          text += '\n\nYou can find all our books at ' + siteUrl;
-        }
-        let cta = null;
+        const rawText = (data && data.reply ? String(data.reply).trim() : '');
+        if (!rawText) throw new Error('empty reply');
+        const text = cleanAiText(rawText);
+        const lower = text.toLowerCase();
         const mentioned = D.books.filter(function (b) {
-          return text.toLowerCase().indexOf(b.title.toLowerCase()) !== -1;
+          const title = String(b.title || '').toLowerCase();
+          return title.length > 2 && lower.indexOf(title) !== -1;
         });
-        if (mentioned.length === 1) {
-          cta = { label: 'Open the book page', url: mentioned[0].bookUrl };
-        }
-        const covers = mentioned.slice(0, 3).map(function (b) {
-          return { cover: b.localCover, url: b.bookUrl, title: b.title };
-        });
-        res = { text: text, chips: [], cta: cta, covers: covers.length ? covers : null };
+        res = { text: text, chips: [], cards: mentioned.slice(0, 8), siteLink: true };
       } catch (e) {
         // Live AI is off or failed: use the local catalogue engine.
         console.warn('Live AI unavailable, falling back to local engine:', e && e.message);
