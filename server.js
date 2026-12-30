@@ -119,7 +119,7 @@ async function handleChat(req, res) {
         model: model,
         messages: messages,
         temperature: 0.4,
-        max_tokens: 400
+        max_tokens: 800
       }),
       signal: controller.signal
     });
@@ -129,6 +129,10 @@ async function handleChat(req, res) {
       return;
     }
     const reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
+    if (!String(reply).trim()) {
+      send(res, 502, JSON.stringify({ error: 'empty reply' }), 'application/json; charset=utf-8');
+      return;
+    }
     send(res, 200, JSON.stringify({ reply: reply }), 'application/json; charset=utf-8');
   } catch (e) {
     if (e && e.name === 'AbortError') {

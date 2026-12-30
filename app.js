@@ -391,7 +391,7 @@
 
     (async function () {
       let res;
-      const wantsCatalogue = /(^books?$|all (the |your )?books|list (of |all |the |your )*books?|books? list|every book|full list|how many books|total books|catalogue|catalog|show (me )?(all )?(the |your )?books|what books|which books|your books|available books|all titles|title list|புத்தகங்கள்)/i.test(clean);
+      const wantsCatalogue = /(^books?$|all (the |your )?\d* ?books|list (of |all |the |your |\d+ )*(books?|titles)|books? list|every book|full list|how many books|total books|catalogue|catalog|show (me )?(all )?(the |your )?\d* ?books|what books|which books|your books|available books|all titles|title list|புத்தகங்கள்)/i.test(clean);
       if (wantsCatalogue) {
         res = engine.respond(clean);
       } else {
@@ -408,6 +408,7 @@
         if (!r.ok) throw new Error('api ' + r.status);
         const data = await r.json();
         const text = (data && data.reply ? String(data.reply).trim() : '');
+        if (!text) throw new Error('empty reply');
         let cta = null;
         const mentioned = D.books.filter(function (b) {
           return text.toLowerCase().indexOf(b.title.toLowerCase()) !== -1;
@@ -418,7 +419,7 @@
         const covers = mentioned.slice(0, 3).map(function (b) {
           return { cover: b.localCover, url: b.bookUrl, title: b.title };
         });
-        res = { text: text || 'I could not think of a reply. Please try again.', chips: [], cta: cta, covers: covers.length ? covers : null };
+        res = { text: text, chips: [], cta: cta, covers: covers.length ? covers : null };
       } catch (e) {
         // Live AI is off or failed: use the local catalogue engine.
         console.warn('Live AI unavailable, falling back to local engine:', e && e.message);

@@ -138,7 +138,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             "model": model,
             "messages": messages,
             "temperature": 0.4,
-            "max_tokens": 400,
+            "max_tokens": 800,
         }).encode("utf-8")
         req = urllib.request.Request(
             GROQ_URL,
@@ -158,6 +158,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if isinstance(choices, list) and choices:
                 msg = choices[0].get("message", {}) if isinstance(choices[0], dict) else {}
                 reply = msg.get("content", "") if isinstance(msg, dict) else ""
+            if not (reply or "").strip():
+                self._send(502, json.dumps({"error": "empty reply"}), "application/json; charset=utf-8")
+                return
             self._send(200, json.dumps({"reply": reply}), "application/json; charset=utf-8")
         except urllib.error.HTTPError as e:
             try:

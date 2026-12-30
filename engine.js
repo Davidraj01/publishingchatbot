@@ -1124,7 +1124,7 @@
         setQueue('englishShelf', { english: true });
         return sendQueueResponse(state.currentQueue, { english: true });
       }
-      if (/(^books?$|all (the |your )?books|list (of |all |the |your )*books?|books? list|every book|how many books|total books|catalogue|catalog|browse|full list|show (me )?(all )?(the |your )?books|what books|which books|your books|available books|all titles|title list|எல்லா புத்தகங்கள்)/.test(n)) {
+      if (/(^books?$|all (the |your )?\d* ?books|list (of |all |the |your |\d+ )*(books?|titles)|books? list|every book|how many books|total books|catalogue|catalog|browse|full list|show (me )?(all )?(the |your )?\d* ?books|what books|which books|your books|available books|all titles|title list|எல்லா புத்தகங்கள்)/.test(n)) {
         return catalogResponse();
       }
 
