@@ -419,8 +419,6 @@
         });
         if (mentioned.length === 1) {
           cta = { label: 'Open the book page', url: mentioned[0].bookUrl };
-        } else if (!mentioned.length) {
-          cta = { label: 'Open the bookshop', url: siteUrl };
         }
         const covers = mentioned.slice(0, 3).map(function (b) {
           return { cover: b.localCover, url: b.bookUrl, title: b.title };

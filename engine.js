@@ -852,7 +852,6 @@
     function genericBuyResponse() {
       return {
         text: 'Open any book from a thread, or browse the bookshop. Each official book page has the Amazon link and any direct purchase options that are open now.\n\nE-books open in your browser after payment. Paperbacks are sent by courier within India. For help with a specific order, contact the publisher with your order number.',
-        cta: { label: 'Browse all books on the site', url: (D.site.url || '').replace(/\/$/, '') + '/#books' },
         chips: ['How much do books cost?', 'Shipping and delivery', 'Contact the publisher']
       };
     }
@@ -884,7 +883,6 @@
       state.queueIndex = 0;
       state.lastTopicKey = null;
       const res = sendThread(th);
-      res.cta = { label: 'Open the bookshop', url: siteUrl };
       return res;
     }
 
@@ -899,7 +897,6 @@
       const siteUrl = D.site.url || 'https://www.davidrajpublications.com/';
       return {
         text: 'I could not find an answer for that on the shelf. You can ask me about any of the ' + (D.site.counts.all || books.length) + ' books, a price, delivery, refunds, the author, or contact details. You can also open the bookshop at ' + siteUrl + '.',
-        cta: { label: 'Open the bookshop', url: siteUrl },
         chips: STARTER_CHIPS.slice()
       };
     }
