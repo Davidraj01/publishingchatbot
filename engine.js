@@ -898,7 +898,7 @@
     function fallbackResponse() {
       const siteUrl = D.site.url || 'https://www.davidrajpublications.com/';
       return {
-        text: 'I only help with the books website of Davidraj International Publications. Please open ' + siteUrl + ' to see all ' + (D.site.counts.all || books.length) + ' books, or ask me about a book, a price, delivery, refunds, the author, or contact details.',
+        text: 'I could not find an answer for that on the shelf. You can ask me about any of the ' + (D.site.counts.all || books.length) + ' books, a price, delivery, refunds, the author, or contact details. You can also open the bookshop at ' + siteUrl + '.',
         cta: { label: 'Open the bookshop', url: siteUrl },
         chips: STARTER_CHIPS.slice()
       };
