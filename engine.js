@@ -896,8 +896,10 @@
     }
 
     function fallbackResponse() {
+      const siteUrl = D.site.url || 'https://www.davidrajpublications.com/';
       return {
-        text: "I could not find that on our shelf yet. I can pull a reading thread for a mood or goal, look up one of the " + (D.site.counts.all || books.length) + " titles, or explain prices, delivery, refunds, and contact details. Which of those would help?",
+        text: 'I only help with the books website of Davidraj International Publications. Please open ' + siteUrl + ' to see all ' + (D.site.counts.all || books.length) + ' books, or ask me about a book, a price, delivery, refunds, the author, or contact details.',
+        cta: { label: 'Open the bookshop', url: siteUrl },
         chips: STARTER_CHIPS.slice()
       };
     }
