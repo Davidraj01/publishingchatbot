@@ -1,5 +1,5 @@
 /* Service worker: caches the app shell for offline use. */
-const CACHE = 'flora-v10';
+const CACHE = 'flora-v11';
 const SHELL = [
   '/',
   '/index.html',
