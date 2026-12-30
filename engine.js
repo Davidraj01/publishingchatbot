@@ -867,11 +867,25 @@
 
     function catalogResponse() {
       const s = D.site;
-      return {
-        text: 'The shelf holds ' + s.counts.all + ' titles: ' + s.counts.en + ' in English and ' + s.counts.ta + ' in Tamil. They cover the mind, relationships, work and AI, success, faith, nature, and the law.\n\nYou can browse every cover on the bookshop. Or tell me what you are looking for, and I will pull a thread.',
-        cta: { label: 'Browse all ' + s.counts.all + ' books', url: (s.url || '').replace(/\/$/, '') + '/#books' },
-        chips: ['Recommend something for me', 'Books in Tamil', 'A short read']
-      };
+      const siteUrl = s.url || 'https://www.davidrajpublications.com/';
+      const ordered = books.slice().sort(function (a, b) {
+        if (a.language !== b.language) return a.language === 'en' ? -1 : 1;
+        return 0;
+      });
+      const th = thread(
+        'All ' + ordered.length + ' books',
+        'The shelf holds ' + ordered.length + ' titles: ' + s.counts.en + ' in English and ' + s.counts.ta + ' in Tamil. Here are all ' + ordered.length + ' books. Open the bookshop at ' + siteUrl + ' or tap “View book” on any title.',
+        ordered.map(function (b) {
+          return step(b.slug, (b.language === 'ta' ? 'Tamil' : 'English') + ' title', b.subtitle || 'A title by Dr. S. Davidraj.');
+        })
+      );
+      state.currentQueue = null;
+      state.queueKey = null;
+      state.queueIndex = 0;
+      state.lastTopicKey = null;
+      const res = sendThread(th);
+      res.cta = { label: 'Open the bookshop', url: siteUrl };
+      return res;
     }
 
     function crisisResponse() {
@@ -1110,7 +1124,7 @@
         setQueue('englishShelf', { english: true });
         return sendQueueResponse(state.currentQueue, { english: true });
       }
-      if (/(how many books|total books|all books|catalogue|catalog|browse|full list|list of books|every book|எல்லா புத்தகங்கள்)/.test(n)) {
+      if (/(^books?$|all (the |your )?books|list (of |all |the |your )*books?|books? list|every book|how many books|total books|catalogue|catalog|browse|full list|show (me )?(all )?(the |your )?books|what books|which books|your books|available books|all titles|title list|எல்லா புத்தகங்கள்)/.test(n)) {
         return catalogResponse();
       }
 

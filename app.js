@@ -391,6 +391,10 @@
 
     (async function () {
       let res;
+      const wantsCatalogue = /(^books?$|all (the |your )?books|list (of |all |the |your )*books?|books? list|every book|full list|how many books|total books|catalogue|catalog|show (me )?(all )?(the |your )?books|what books|which books|your books|available books|all titles|title list|புத்தகங்கள்)/i.test(clean);
+      if (wantsCatalogue) {
+        res = engine.respond(clean);
+      } else {
       try {
         const ctrl = new AbortController();
         const t = setTimeout(function () { ctrl.abort(); }, 25000);
@@ -423,6 +427,7 @@
           showToast('Live AI is off. Using the local shelf.');
         }
         res = engine.respond(clean);
+      }
       }
       setTyping(false);
       pushBot(res);
